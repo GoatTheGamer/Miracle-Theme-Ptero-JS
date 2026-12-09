@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="Miracle Cloud">
+  <defs>
+    <linearGradient id="mcGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b7bff"/>
+      <stop offset="0.55" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#38e1ff"/>
+    </linearGradient>
+    <linearGradient id="mcGrad2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38e1ff"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M18 33a8 8 0 0 1 1.2-15.9 11.5 11.5 0 0 1 21.9-2.2A9.4 9.4 0 0 1 41 33H18z"
+          fill="url(#mcGrad)"/>
+    <path d="M25.5 27.5l4.2 4.4 8.3-9.6" fill="none" stroke="#08080f" stroke-width="3.2"
+          stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <circle cx="46.5" cy="12" r="2.1" fill="url(#mcGrad2)"/>
+    <circle cx="41" cy="5.5" r="1.2" fill="#c4b5fd" opacity="0.9"/>
+    <circle cx="52" cy="7" r="0.9" fill="#7dd3fc" opacity="0.9"/>
+  </g>
+  <text x="62" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21"
+        font-weight="650" letter-spacing="0.2" fill="#eef0fb">Miracle</text>
+  <text x="146" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21"
+        font-weight="400" letter-spacing="0.2" fill="url(#mcGrad2)">Cloud</text>
+</svg>

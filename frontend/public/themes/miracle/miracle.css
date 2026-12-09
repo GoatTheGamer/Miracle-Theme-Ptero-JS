@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Miracle Cloud — client theme layer
+   Restyles the prebuilt Pterodactyl client SPA without touching its markup.
+   Selectors use either Tailwind classes (stable) or styled-component name
+   prefixes (stable) instead of generated hashes.
+   ========================================================================== */
+
+/* Theme colours come from /themes/miracle/theme.css (generated from admin
+   settings). Only non-theme tokens are declared here so they cannot win the
+   cascade over the generated values. */
+:root {
+    --mc-text: #e7e9f5;
+    --mc-text-dim: #a2a6c2;
+    --mc-border: rgba(148, 152, 200, 0.16);
+    --mc-line: rgba(148, 152, 200, 0.1);
+    --mc-ring: rgba(124, 92, 255, 0.42);
+}
+
+@supports (color: color-mix(in srgb, white, black)) {
+    :root {
+        --mc-border: color-mix(in srgb, var(--mc-primary, #7c5cff) 18%, transparent);
+        --mc-line: color-mix(in srgb, var(--mc-primary, #7c5cff) 10%, transparent);
+    }
+}
+
+html,
+body {
+    font-family: var(--mc-font) !important;
+    color: var(--mc-text);
+}
+
+body {
+    background-color: var(--mc-bg) !important;
+    background-image:
+        radial-gradient(circle at 12% -10%, color-mix(in srgb, var(--mc-primary) 26%, transparent), transparent 46%),
+        radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--mc-accent) 16%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--mc-secondary) 55%, transparent), transparent 60%),
+        var(--mc-dashboard-bg, none);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* Subtle star field, disabled when effects are off. */
+body[data-mc-effects='1']::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: calc(var(--mc-glow) * 0.5);
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 12%, #cfe4ff, transparent),
+        radial-gradient(1.4px 1.4px at 42% 68%, #fff, transparent),
+        radial-gradient(1px 1px at 84% 54%, #d9c9ff, transparent),
+        radial-gradient(1px 1px at 12% 82%, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 58% 42%, #bfe9ff, transparent);
+    background-size: 640px 640px, 780px 780px, 520px 520px, 900px 900px, 700px 700px, 480px 480px;
+    animation: mc-drift 90s linear infinite;
+}
+
+@keyframes mc-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-60px, -40px, 0);
+    }
+}
+
+#app {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------------------------------------------------------- top bar */
+#app .bg-neutral-900 {
+    background: color-mix(in srgb, var(--mc-surface) 74%, transparent) !important;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--mc-border) !important;
+    box-shadow: 0 10px 40px -24px rgba(0, 0, 0, 0.9) !important;
+}
+
+#logo a {
+    color: var(--mc-text) !important;
+    font-weight: 600 !important;
+    font-size: 1.02rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap !important;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+#logo .mc-brand-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#logo img.mc-logo {
+    height: 26px;
+    width: auto;
+    flex: 0 0 auto;
+    display: block;
+    filter: drop-shadow(0 4px 14px rgba(124, 92, 255, calc(var(--mc-glow) * 0.55)));
+}
+
+#logo .mc-brand-text {
+    font-weight: 650;
+    letter-spacing: 0.015em;
+    background: linear-gradient(96deg, var(--mc-text), color-mix(in srgb, var(--mc-accent) 70%, #fff));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Plugins link injected into the server navigation bar. */
+#logo + .mc-plugin-link,
+.mc-plugin-link {
+    display: inline-flex;
+    align-items: center;
+    height: 2.1rem;
+    margin-left: 0.75rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--mc-primary) 45%, transparent);
+    background: color-mix(in srgb, var(--mc-primary) 16%, transparent);
+    color: #fff !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    align-self: center;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.mc-plugin-link:hover {
+    background: color-mix(in srgb, var(--mc-primary) 30%, transparent);
+    transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------- surfaces */
+[class*='PageContentBlock'] {
+    background: color-mix(in srgb, var(--mc-surface) 76%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+        0 20px 60px -42px rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+[class*='ContentContainer'] {
+    color: var(--mc-text);
+}
+
+[class*='PageContentBlock'] + [class*='PageContentBlock'] {
+    margin-top: 1.25rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--mc-font) !important;
+    letter-spacing: -0.01em;
+}
+
+[class*='PageContentBlock'] h1,
+[class*='PageContentBlock'] h2 {
+    color: var(--mc-text);
+}
+
+p,
+span,
+label,
+td,
+th,
+li {
+    border-color: var(--mc-line);
+}
+
+.text-neutral-400,
+.text-neutral-500,
+.text-gray-400,
+.text-sm.text-neutral-400 {
+    color: var(--mc-text-dim) !important;
+}
+
+/* Server cards on the dashboard / server rows. */
+[class*='ServerRow'],
+[class*='ServerCard'] {
+    background: color-mix(in srgb, var(--mc-surface) 66%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: calc(var(--mc-radius) - 2px) !important;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[class*='ServerRow']:hover,
+[class*='ServerCard']:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--mc-primary) 55%, transparent) !important;
+    box-shadow: 0 18px 46px -30px rgba(124, 92, 255, calc(var(--mc-glow) * 1.6));
+}
+
+/* ------------------------------------------------------------------ tables */
+#app table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#app table thead th {
+    color: var(--mc-text-dim) !important;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--mc-border) !important;
+    background: transparent !important;
+}
+
+#app table tbody tr {
+    transition: background-color 140ms ease;
+}
+
+#app table tbody tr:hover {
+    background: color-mix(in srgb, var(--mc-primary) 10%, transparent) !important;
+}
+
+#app table td,
+#app table th {
+    border-color: var(--mc-line) !important;
+}
+
+/* ----------------------------------------------------------------- inputs */
+#app input[type='text'],
+#app input[type='password'],
+#app input[type='email'],
+#app input[type='number'],
+#app input[type='search'],
+#app textarea,
+#app select {
+    background: color-mix(in srgb, var(--mc-bg) 70%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: calc(var(--mc-radius) - 4px) !important;
+    color: var(--mc-text) !important;
+    padding: 0.6rem 0.8rem !important;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#app input::placeholder,
+#app textarea::placeholder {
+    color: color-mix(in srgb, var(--mc-text-dim) 80%, transparent) !important;
+}
+
+#app input:focus,
+#app textarea:focus,
+#app select:focus {
+    outline: none !important;
+    border-color: var(--mc-primary) !important;
+    box-shadow: 0 0 0 3px var(--mc-ring) !important;
+}
+
+/* ----------------------------------------------------------------- buttons */
+#app button[type='submit'],
+#app button.mc-primary {
+    background: linear-gradient(120deg, var(--mc-primary), color-mix(in srgb, var(--mc-accent) 55%, var(--mc-primary))) !important;
+    border: 1px solid color-mix(in srgb, var(--mc-primary) 60%, transparent) !important;
+    color: #fff !important;
+    border-radius: calc(var(--mc-radius) - 4px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 32px -18px rgba(124, 92, 255, calc(var(--mc-glow) * 2));
+    transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+#app button[type='submit']:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+#app button[type='submit']:disabled {
+    filter: grayscale(0.4) brightness(0.9);
+    transform: none;
+}
+
+#app a {
+    color: color-mix(in srgb, var(--mc-accent) 80%, #fff);
+    text-decoration: none;
+}
+
+#app a:hover {
+    color: #fff;
+}
+
+/* ------------------------------------------------------------------ dialog */
+#modal-portal div[class*='Dialog'] {
+    background: color-mix(in srgb, var(--mc-surface) 94%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    color: var(--mc-text);
+}
+
+/* ------------------------------------------------------------ auth / login */
+body.bg-neutral-900 {
+    background-color: var(--mc-bg) !important;
+    background-image:
+        radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--mc-primary) 40%, transparent), transparent 48%),
+        radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--mc-accent) 26%, transparent), transparent 46%),
+        radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--mc-secondary) 70%, transparent), transparent 62%),
+        var(--mc-login-bg, none);
+    background-size: cover;
+    background-position: center;
+}
+
+body.bg-neutral-900 #app .pt-8 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+/* Pterodactyl wraps the login card in extra styled divs; make them transparent so
+   the glass surface below is the only visible layer. */
+body.bg-neutral-900 [class*='LoginFormContainer'],
+body.bg-neutral-900 [class*='LoginContainer'],
+body.bg-neutral-900 #app form > div:not([class*='mc-']),
+body.bg-neutral-900 #app form > div > div:not([class*='mc-']) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--mc-text) !important;
+}
+
+body.bg-neutral-900 #app form img {
+    max-width: 260px !important;
+    height: auto !important;
+    display: block !important;
+    filter: drop-shadow(0 12px 34px rgba(124, 92, 255, calc(var(--mc-glow) * 0.8)));
+}
+
+/* Keep the original two-column desktop login usable. */
+body.bg-neutral-900 #app form > div {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    row-gap: 1rem;
+}
+
+body.bg-neutral-900 #app form > div > div:last-child {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+}
+
+body.bg-neutral-900 [class*='LoginFormContainer'] h2 {
+    color: var(--mc-text) !important;
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 10px 40px rgba(124, 92, 255, calc(var(--mc-glow) * 0.8));
+}
+
+body.bg-neutral-900 #app form {
+    background: color-mix(in srgb, var(--mc-surface) 62%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: calc(var(--mc-radius) + 6px) !important;
+    padding: 2.25rem 2rem !important;
+    width: 100%;
+    max-width: 30rem;
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+        0 40px 120px -60px rgba(0, 0, 0, 0.95),
+        0 0 0 1px color-mix(in srgb, var(--mc-primary) 12%, transparent);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    animation: mc-rise 420ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@keyframes mc-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body.bg-neutral-900 #app form h2 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--mc-text) !important;
+    font-weight: 650;
+}
+
+body.bg-neutral-900 #app form label {
+    color: var(--mc-text-dim) !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+body.bg-neutral-900 #app form input {
+    background: color-mix(in srgb, var(--mc-bg) 72%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: calc(var(--mc-radius) - 3px) !important;
+    color: var(--mc-text) !important;
+    height: 2.85rem !important;
+}
+
+body.bg-neutral-900 #app form input:focus {
+    border-color: var(--mc-primary) !important;
+    box-shadow: 0 0 0 3px var(--mc-ring) !important;
+}
+
+body.bg-neutral-900 #app form button[type='submit'] {
+    height: 2.85rem !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+body.bg-neutral-900 #app form img.mc-logo {
+    max-height: 62px;
+    width: auto;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 10px 30px rgba(124, 92, 255, calc(var(--mc-glow) * 0.8)));
+}
+
+/* Miracle-added login copy. */
+.mc-login-sub {
+    text-align: center;
+    color: var(--mc-text-dim);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin: -0.35rem auto 1.35rem;
+    max-width: 24rem;
+}
+
+.mc-login-announce {
+    margin: 0 0 1.25rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: calc(var(--mc-radius) - 4px);
+    border: 1px solid color-mix(in srgb, var(--mc-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--mc-accent) 22%, var(--mc-bg));
+    color: #eafcff;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.mc-login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 1.4rem;
+}
+
+.mc-login-brand img {
+    height: 54px;
+    margin: 0 !important;
+}
+
+.mc-login-brand span {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mc-text-dim);
+}
+
+/* ---------------------------------------------------------------- scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--mc-primary) 45%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--mc-primary) 45%, transparent);
+    border-radius: 999px;
+}
+
+/* -------------------------------------------------------------------- focus */
+#app :focus-visible,
+#logo a:focus-visible {
+    outline: 2px solid var(--mc-accent);
+    outline-offset: 2px;
+}
+
+/* ------------------------------------------------------- motion / effects */
+body[data-mc-motion='off'] *,
+body[data-mc-motion='off'] *::before,
+body[data-mc-motion='off'] *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+body[data-mc-effects='0']::before {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.bg-neutral-900 #app form {
+        padding: 1.6rem 1.15rem !important;
+        border-radius: var(--mc-radius) !important;
+    }
+
+    body.bg-neutral-900 #app .pt-8 {
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+    }
+
+    #logo img.mc-logo {
+        height: 24px;
+    }
+}

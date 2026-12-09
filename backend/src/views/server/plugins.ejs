@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= server.name %> — Plugins — <%= siteName %></title>
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <link rel="icon" type="image/svg+xml" href="<%= appearance.branding.faviconUrl %>">
+    <link rel="stylesheet" href="/themes/miracle/theme.css?v=<%= themeVersion %>">
+    <link rel="stylesheet" href="/themes/miracle/panel.css?v=<%= themeVersion %>">
+    <meta name="theme-color" content="<%= appearance.theme.background %>">
+</head>
+<body>
+<div class="mc-shell">
+    <aside class="mc-side">
+        <div class="mc-side-brand">
+            <img src="<%= appearance.branding.logoMarkUrl %>" alt="">
+            <span><%= siteName %></span>
+        </div>
+
+        <div class="mc-side-server">
+            <strong><%= server.name %></strong>
+            <small><%= server.uuidShort %></small>
+        </div>
+
+        <nav class="mc-nav">
+            <div class="mc-nav-label">Server</div>
+            <a href="/server/<%= server.uuidShort %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+                Console
+            </a>
+            <a href="/server/<%= server.uuidShort %>/files">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Files
+            </a>
+            <a href="/server/<%= server.uuidShort %>/databases">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+                Databases
+            </a>
+            <a href="/server/<%= server.uuidShort %>/schedules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Schedules
+            </a>
+            <a href="/server/<%= server.uuidShort %>/users">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 1 0 0-6"/></svg>
+                Users
+            </a>
+            <a href="/server/<%= server.uuidShort %>/network">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v6M5 21v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><circle cx="12" cy="11" r="2"/></svg>
+                Network
+            </a>
+            <a href="/server/<%= server.uuidShort %>/startup">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+                Startup
+            </a>
+            <a href="/server/<%= server.uuidShort %>/backups">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M4 7h16M9 7V5h6v2"/></svg>
+                Backups
+            </a>
+            <a href="/server/<%= server.uuidShort %>/settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1l-.3-2.5H10l-.4 2.5a7 7 0 0 0-1.6 1l-2.3-1-2 3.4L5.8 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.6 1l.4 2.5h3.6l.3-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.6.1-1z"/></svg>
+                Settings
+            </a>
+
+            <div class="mc-nav-label">Plugins</div>
+            <a href="#browse" class="active" data-panel="browse">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Browse
+            </a>
+            <a href="#installed" data-panel="installed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5 9-9"/></svg>
+                Installed
+            </a>
+            <a href="#upload" data-panel="upload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                Upload JAR
+            </a>
+            <div class="mc-nav-label">Panel</div>
+            <a href="/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>
+                Dashboard
+            </a>
+            <a href="/account">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+                Account
+            </a>
+        </nav>
+
+        <div class="mc-side-foot">
+            <div><%= currentUser.username %> &middot; <%= engineVersion %></div>
+        </div>
+    </aside>
+
+    <main class="mc-main">
+        <div class="mc-topbar">
+            <h1>Plugins</h1>
+            <div class="mc-badges">
+                <span class="mc-badge <%= server.pluginCapable ? 'ok' : 'warn' %>"><%= server.software || 'unknown' %></span>
+                <span class="mc-badge">Minecraft <%= server.mcVersion %></span>
+                <span class="mc-badge <%= server.status === 'suspended' ? 'warn' : '' %>"><%= server.status === 'suspended' ? 'Suspended' : 'Server offline required' %></span>
+            </div>
+            <div class="mc-crumbs">
+                <a href="/">Dashboard</a> / <a href="/server/<%= server.uuidShort %>"><%= server.name %></a> / Plugins
+            </div>
+        </div>
+
+        <div id="mcGlobalNotice" class="mc-notice <%= server.pluginCapable ? '' : 'warn' %>">
+            <% if (!server.pluginCapable) { %>
+                This server runs <strong><%= server.software %></strong>. It does not load Bukkit, Spigot or Paper plugins, so installation is disabled. You can still upload files with the file manager.
+            <% } else { %>
+                Plugins are installed into <code>plugins/</code> on this server. Stop the server before you install, update or remove a plugin. The panel never restarts a server for you.
+            <% } %>
+        </div>
+
+        <!-- ---------------------------------------------------------- browse -->
+        <section id="panel-browse">
+            <div class="mc-card">
+                <h2>Find a plugin</h2>
+                <p class="mc-sub">Results are filtered to Bukkit-style server plugins for <strong><%= server.mcVersion %></strong> and <strong><%= server.software %></strong> when the source supports it.</p>
+                <div class="mc-row">
+                    <select id="mcSource" class="mc-select" aria-label="Plugin source">
+                        <option value="modrinth">Modrinth</option>
+                        <option value="spigot">SpigotMC (community index)</option>
+                        <option value="curseforge">CurseForge (needs API key)</option>
+                    </select>
+                    <input id="mcQuery" class="mc-input" type="search" placeholder="Search plugins, for example EssentialsX" aria-label="Search plugins">
+                    <button id="mcSearchBtn" class="mc-btn" type="button">Search</button>
+                </div>
+                <p id="mcSourceNotice" class="mc-sub" style="margin:10px 0 0"></p>
+            </div>
+
+            <div id="mcResults" class="mc-grid" aria-live="polite"></div>
+            <div class="mc-pager">
+                <span id="mcPageLabel"></span>
+                <button id="mcPrev" class="mc-btn ghost small" type="button" disabled>Previous</button>
+                <button id="mcNext" class="mc-btn ghost small" type="button" disabled>Next</button>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------- installed -->
+        <section id="panel-installed" class="mc-hidden">
+            <div class="mc-card">
+                <h2>Installed plugins</h2>
+                <p class="mc-sub">Files in this server's <code>plugins/</code> folder. Rows without project details were added outside the panel.</p>
+                <div id="mcInstalled"><div class="mc-empty">Loading…</div></div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------- upload -->
+        <section id="panel-upload" class="mc-hidden">
+            <div class="mc-card">
+                <h2>Upload a JAR</h2>
+                <p class="mc-sub">Use this for private builds. The file must be a JAR (ZIP archive), up to <%= maxUploadMb %> MB. It is stored only in this server's <code>plugins/</code> folder.</p>
+                <div class="mc-row">
+                    <input id="mcFile" class="mc-input" type="file" accept=".jar,application/java-archive">
+                    <button id="mcUploadBtn" class="mc-btn" type="button">Upload plugin</button>
+                </div>
+                <p class="mc-sub" style="margin-top:10px">Never upload a file you do not trust. The panel does not scan plugin code.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="mcToast" class="mc-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+    var SERVER = <%- JSON.stringify(server.uuid) %>;
+    var CAN_MANAGE = <%- JSON.stringify(Boolean(canManage)) %>;
+    var PLUGIN_CAPABLE = <%- JSON.stringify(Boolean(server.pluginCapable)) %>;
+    var API = '/api/client/servers/' + encodeURIComponent(SERVER) + '/plugins';
+    var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    var csrf = csrfMeta ? csrfMeta.content : '';
+
+    var state = { source: 'modrinth', query: '', page: 1, total: 0, pageSize: 12, loading: false };
+
+    function toast(message, kind) {
+        var el = document.getElementById('mcToast');
+        el.textContent = message;
+        el.className = 'mc-toast show ' + (kind === 'bad' ? 'bad' : 'ok');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () { el.className = 'mc-toast'; }, 6000);
+    }
+
+    function headers(extra) {
+        var h = { 'X-XSRF-TOKEN': csrf, 'X-CSRF-TOKEN': csrf, Accept: 'application/json' };
+        if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+        return h;
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    /* ------------------------------------------------------------- panels */
+    document.querySelectorAll('[data-panel]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var target = link.getAttribute('data-panel');
+            document.querySelectorAll('[data-panel]').forEach(function (l) {
+                l.classList.toggle('active', l === link);
+            });
+            ['browse', 'installed', 'upload'].forEach(function (name) {
+                document.getElementById('panel-' + name).classList.toggle('mc-hidden', name !== target);
+            });
+            if (target === 'installed') loadInstalled();
+        });
+    });
+
+    /* ------------------------------------------------------------- search */
+    function skeletons() {
+        var html = '';
+        for (var i = 0; i < 6; i++) html += '<div class="mc-skel"></div>';
+        document.getElementById('mcResults').innerHTML = html;
+    }
+
+    function renderHits(payload) {
+        var results = document.getElementById('mcResults');
+        state.total = payload.total || 0;
+        state.pageSize = payload.pageSize || 12;
+        document.getElementById('mcSourceNotice').textContent = payload.notice || '';
+
+        if (!payload.hits || !payload.hits.length) {
+            results.innerHTML = '<div class="mc-empty" style="grid-column:1/-1">No plugins found for this search and Minecraft version.</div>';
+        } else {
+            results.innerHTML = payload.hits.map(function (hit) {
+                var icon = hit.iconUrl
+                    ? '<img src="' + escapeHtml(hit.iconUrl) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                    : '<div class="mc-ph">' + escapeHtml((hit.title || '?').slice(0, 1).toUpperCase()) + '</div>';
+                var disabled = !CAN_MANAGE || !PLUGIN_CAPABLE;
+                return '' +
+                    '<article class="mc-plugin">' +
+                        '<div class="mc-plugin-head">' + icon +
+                            '<div class="mc-plugin-title"><strong>' + escapeHtml(hit.title) + '</strong>' +
+                            '<small>' + escapeHtml(hit.author) + '</small></div>' +
+                        '</div>' +
+                        '<p class="mc-plugin-desc">' + escapeHtml(hit.description) + '</p>' +
+                        '<div class="mc-plugin-foot">' +
+                            '<span class="mc-src">' + escapeHtml(hit.source) + '</span>' +
+                            '<a class="mc-btn ghost small" href="' + escapeHtml(hit.url) + '" target="_blank" rel="noopener noreferrer">Details</a>' +
+                            '<button class="mc-btn small" data-install="' + escapeHtml(hit.id) + '" data-title="' + escapeHtml(hit.title) + '"' + (disabled ? ' disabled' : '') + '>Install</button>' +
+                        '</div>' +
+                    '</article>';
+            }).join('');
+        }
+
+        var from = state.total === 0 ? 0 : (state.page - 1) * state.pageSize + 1;
+        var to = Math.min(state.total, state.page * state.pageSize);
+        document.getElementById('mcPageLabel').textContent = from + '–' + to + ' of ' + state.total;
+        document.getElementById('mcPrev').disabled = state.page <= 1;
+        document.getElementById('mcNext').disabled = to >= state.total;
+    }
+
+    function search() {
+        if (state.loading) return;
+        state.loading = true;
+        skeletons();
+        var url = API + '/search?source=' + encodeURIComponent(state.source) +
+            '&q=' + encodeURIComponent(state.query) + '&page=' + state.page;
+        fetch(url, { credentials: 'same-origin', headers: headers() })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (out) {
+                if (!out.ok) throw new Error((out.j.errors && out.j.errors[0] && out.j.errors[0].detail) || 'Search failed');
+                renderHits(out.j);
+            })
+            .catch(function (err) {
+                document.getElementById('mcResults').innerHTML =
+                    '<div class="mc-empty" style="grid-column:1/-1">' + escapeHtml(err.message) + '</div>';
+                toast(err.message, 'bad');
+            })
+            .finally(function () { state.loading = false; });
+    }
+
+    var debounce = null;
+    document.getElementById('mcQuery').addEventListener('input', function (event) {
+        state.query = event.target.value.trim();
+        state.page = 1;
+        clearTimeout(debounce);
+        debounce = setTimeout(search, 380);
+    });
+    document.getElementById('mcQuery').addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') { event.preventDefault(); state.page = 1; search(); }
+    });
+    document.getElementById('mcSource').addEventListener('change', function (event) {
+        state.source = event.target.value;
+        state.page = 1;
+        search();
+    });
+    document.getElementById('mcSearchBtn').addEventListener('click', function () { state.page = 1; search(); });
+    document.getElementById('mcPrev').addEventListener('click', function () {
+        if (state.page > 1) { state.page--; search(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+    document.getElementById('mcNext').addEventListener('click', function () {
+        if (state.page * state.pageSize < state.total) { state.page++; search(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+
+    /* ------------------------------------------------------------ install */
+    document.getElementById('mcResults').addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-install]');
+        if (!btn) return;
+        var title = btn.getAttribute('data-title') || 'this plugin';
+        if (!window.confirm('Install ' + title + '?\n\nThe server must be stopped. You will need to start it yourself afterwards.')) return;
+        btn.disabled = true;
+        btn.textContent = 'Installing…';
+        fetch(API + '/install', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: headers({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ source: state.source, projectId: btn.getAttribute('data-install'), title: title }),
+        })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (out) {
+                if (!out.ok) throw new Error((out.j.errors && out.j.errors[0] && out.j.errors[0].detail) || 'Install failed');
+                toast('Installed ' + out.j.attributes.fileName + '. Start the server to load it.');
+                btn.textContent = 'Installed';
+                loadInstalled();
+            })
+            .catch(function (err) {
+                toast(err.message, 'bad');
+                btn.disabled = false;
+                btn.textContent = 'Install';
+            });
+    });
+
+    /* ---------------------------------------------------------- installed */
+    function loadInstalled() {
+        var box = document.getElementById('mcInstalled');
+        box.innerHTML = '<div class="mc-empty">Loading…</div>';
+        fetch(API + '/installed', { credentials: 'same-origin', headers: headers() })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (out) {
+                if (!out.ok) throw new Error('Could not read the plugin list');
+                var rows = out.j.data || [];
+                if (!rows.length) {
+                    box.innerHTML = '<div class="mc-empty">No plugins installed yet.</div>';
+                    return;
+                }
+                box.innerHTML = '<div style="overflow-x:auto"><table class="mc-table"><thead><tr>' +
+                    '<th>File</th><th>Project</th><th>Version</th><th>Source</th><th>Size</th><th></th>' +
+                    '</tr></thead><tbody>' +
+                    rows.map(function (p) {
+                        return '<tr>' +
+                            '<td><code>' + escapeHtml(p.fileName) + '</code></td>' +
+                            '<td>' + escapeHtml(p.title || '—') + '</td>' +
+                            '<td>' + escapeHtml(p.version || '—') + '</td>' +
+                            '<td>' + escapeHtml(p.source || 'manual') + '</td>' +
+                            '<td>' + Math.max(1, Math.round((p.sizeBytes || 0) / 1024)) + ' KB</td>' +
+                            '<td><button class="mc-btn danger small" data-remove="' + escapeHtml(p.fileName) + '"' + (CAN_MANAGE ? '' : ' disabled') + '>Remove</button></td>' +
+                        '</tr>';
+                    }).join('') + '</tbody></table></div>';
+            })
+            .catch(function (err) { box.innerHTML = '<div class="mc-empty">' + escapeHtml(err.message) + '</div>'; });
+    }
+
+    document.getElementById('mcInstalled').addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-remove]');
+        if (!btn) return;
+        var name = btn.getAttribute('data-remove');
+        if (!window.confirm('Remove ' + name + '?\n\nThis deletes the file from plugins/. Stop the server first.')) return;
+        btn.disabled = true;
+        fetch(API + '/' + encodeURIComponent(name), {
+            method: 'DELETE',
+            credentials: 'same-origin',
+            headers: headers(),
+        })
+            .then(function (r) {
+                if (r.status === 204) { toast('Removed ' + name); loadInstalled(); return; }
+                return r.json().then(function (j) {
+                    throw new Error((j.errors && j.errors[0] && j.errors[0].detail) || 'Remove failed');
+                });
+            })
+            .catch(function (err) { toast(err.message, 'bad'); btn.disabled = false; });
+    });
+
+    /* ------------------------------------------------------------- upload */
+    document.getElementById('mcUploadBtn').addEventListener('click', function () {
+        var input = document.getElementById('mcFile');
+        var file = input.files && input.files[0];
+        if (!file) { toast('Choose a JAR file first.', 'bad'); return; }
+        if (!/\.jar$/i.test(file.name)) { toast('Only .jar files can be uploaded here.', 'bad'); return; }
+        var button = this;
+        button.disabled = true;
+        button.textContent = 'Uploading…';
+        var data = new FormData();
+        data.append('file', file);
+        fetch(API + '/upload', { method: 'POST', credentials: 'same-origin', headers: headers(), body: data })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (out) {
+                if (!out.ok) throw new Error((out.j.errors && out.j.errors[0] && out.j.errors[0].detail) || 'Upload failed');
+                toast('Uploaded ' + out.j.attributes.fileName + '. Start the server to load it.');
+                input.value = '';
+                loadInstalled();
+            })
+            .catch(function (err) { toast(err.message, 'bad'); })
+            .finally(function () { button.disabled = false; button.textContent = 'Upload plugin'; });
+    });
+
+    if (!PLUGIN_CAPABLE) {
+        document.getElementById('mcGlobalNotice').classList.add('warn');
+    }
+
+    // Deep links such as #installed open the matching sidebar option.
+    var initialPanel = String(window.location.hash || '').replace('#', '');
+    if (['browse', 'installed', 'upload'].indexOf(initialPanel) !== -1) {
+        var initialLink = document.querySelector('[data-panel="' + initialPanel + '"]');
+        if (initialLink) initialLink.click();
+    }
+
+    search();
+    loadInstalled();
+})();
+</script>
+</body>
+</html>

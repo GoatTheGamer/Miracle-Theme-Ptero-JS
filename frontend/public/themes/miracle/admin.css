@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Miracle Cloud — admin theme layer (AdminLTE / Bootstrap 3 overrides)
+   ========================================================================== */
+
+/* Colours come from theme.css. Declare only the extra admin tokens here. */
+:root {
+    --mc-text: #e7e9f5;
+    --mc-dim: #a2a6c2;
+    --mc-border: rgba(148, 152, 200, 0.16);
+}
+
+html,
+body {
+    font-family: var(--mc-font, 'Inter', 'Segoe UI', system-ui, sans-serif) !important;
+    background: var(--mc-bg) !important;
+    color: var(--mc-text) !important;
+}
+
+body {
+    background-image:
+        radial-gradient(circle at 10% -10%, color-mix(in srgb, var(--mc-primary) 24%, transparent), transparent 45%),
+        radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--mc-accent) 14%, transparent), transparent 40%) !important;
+    background-attachment: fixed !important;
+}
+
+.wrapper,
+.content-wrapper,
+.main-footer {
+    background: transparent !important;
+    color: var(--mc-text) !important;
+}
+
+/* Header */
+.main-header {
+    background: color-mix(in srgb, var(--mc-surface) 82%, transparent) !important;
+    border-bottom: 1px solid var(--mc-border) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    max-height: 62px;
+}
+
+.main-header .logo,
+.main-header .logo:hover {
+    background: transparent !important;
+    border-right: 1px solid var(--mc-border) !important;
+    color: var(--mc-text) !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.01em;
+    width: 230px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 14px;
+}
+
+.main-header .logo img {
+    height: 26px;
+    width: auto;
+}
+
+.main-header .navbar {
+    background: transparent !important;
+}
+
+.main-header .navbar .nav > li > a,
+.main-header .navbar-custom-menu > .navbar-nav > li > .user-menu > a {
+    color: var(--mc-dim) !important;
+    transition: color 140ms ease;
+}
+
+.main-header .navbar .nav > li > a:hover,
+.main-header .navbar-custom-menu > .navbar-nav > li > .user-menu > a:hover {
+    color: #fff !important;
+    background: transparent !important;
+}
+
+.sidebar-toggle .icon-bar {
+    background: var(--mc-text) !important;
+}
+
+/* Sidebar */
+.main-sidebar,
+.left-side {
+    background: color-mix(in srgb, var(--mc-sidebar) 92%, transparent) !important;
+    border-right: 1px solid var(--mc-border) !important;
+}
+
+.sidebar-menu > li.header {
+    color: color-mix(in srgb, var(--mc-dim) 86%, transparent) !important;
+    background: transparent !important;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    padding: 18px 15px 8px;
+}
+
+.sidebar-menu > li > a {
+    color: var(--mc-dim) !important;
+    border-left: 3px solid transparent;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    font-size: 0.87rem;
+}
+
+.sidebar-menu > li > a:hover {
+    background: color-mix(in srgb, var(--mc-primary) 14%, transparent) !important;
+    color: #fff !important;
+}
+
+.sidebar-menu > li.active > a {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mc-primary) 30%, transparent), transparent) !important;
+    color: #fff !important;
+    border-left-color: var(--mc-primary) !important;
+}
+
+.sidebar-menu > li > a > .fa,
+.sidebar-menu > li > a > .glyphicon {
+    color: color-mix(in srgb, var(--mc-accent) 65%, var(--mc-dim));
+}
+
+/* Content */
+.content-header > h1 {
+    color: var(--mc-text) !important;
+    font-weight: 600;
+    font-size: 1.65rem;
+}
+
+.content-header > h1 > small {
+    color: var(--mc-dim) !important;
+}
+
+.breadcrumb {
+    background: transparent !important;
+}
+
+.breadcrumb > .active,
+.breadcrumb > li > a {
+    color: var(--mc-dim) !important;
+}
+
+.breadcrumb > li + li::before {
+    color: color-mix(in srgb, var(--mc-dim) 60%, transparent) !important;
+}
+
+.box {
+    background: color-mix(in srgb, var(--mc-surface) 84%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    box-shadow: 0 24px 60px -50px #000 !important;
+    color: var(--mc-text) !important;
+}
+
+.box-header {
+    border-bottom: 1px solid var(--mc-border) !important;
+    color: var(--mc-text) !important;
+    border-radius: var(--mc-radius) var(--mc-radius) 0 0 !important;
+}
+
+.box-header.with-border {
+    border-bottom: 1px solid var(--mc-border) !important;
+}
+
+.box-title {
+    color: var(--mc-text) !important;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.box-footer,
+.box-body {
+    background: transparent !important;
+    border-color: var(--mc-border) !important;
+    color: var(--mc-text) !important;
+}
+
+.box.box-primary,
+.box.box-success,
+.box.box-info {
+    border-top-color: var(--mc-primary) !important;
+}
+
+/* Info boxes */
+.info-box {
+    border-radius: var(--mc-radius) !important;
+    border: 1px solid var(--mc-border);
+    box-shadow: 0 24px 60px -50px #000;
+    background: color-mix(in srgb, var(--mc-surface) 84%, transparent) !important;
+    overflow: hidden;
+}
+
+.info-box.bg-aqua {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--mc-primary) 82%, #000), var(--mc-secondary)) !important;
+}
+
+.info-box.bg-green {
+    background: linear-gradient(120deg, #0f766e, #064e3b) !important;
+}
+
+.info-box.bg-yellow {
+    background: linear-gradient(120deg, #b45309, #78350f) !important;
+}
+
+.info-box.bg-red {
+    background: linear-gradient(120deg, #9f1239, #4c0519) !important;
+}
+
+.info-box .info-box-icon {
+    background: rgba(0, 0, 0, 0.18) !important;
+    color: #fff !important;
+}
+
+.info-box .info-box-text {
+    color: rgba(255, 255, 255, 0.78) !important;
+    letter-spacing: 0.06em;
+}
+
+.info-box .info-box-number {
+    color: #fff !important;
+}
+
+/* Tables */
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+    border-color: var(--mc-border) !important;
+    color: var(--mc-text) !important;
+}
+
+.table > thead > tr > th {
+    color: var(--mc-dim) !important;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom-width: 1px !important;
+}
+
+.table-hover > tbody > tr:hover {
+    background: color-mix(in srgb, var(--mc-primary) 12%, transparent) !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Forms */
+.form-control {
+    background: color-mix(in srgb, var(--mc-bg) 72%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: calc(var(--mc-radius) - 4px) !important;
+    color: var(--mc-text) !important;
+    box-shadow: none !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+}
+
+.form-control:focus {
+    border-color: var(--mc-primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mc-primary) 32%, transparent) !important;
+}
+
+.form-control option {
+    background: var(--mc-surface);
+    color: var(--mc-text);
+}
+
+.control-label,
+label {
+    color: var(--mc-dim) !important;
+    font-weight: 500;
+}
+
+.text-muted,
+.help-block {
+    color: var(--mc-dim) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(120deg, var(--mc-primary), color-mix(in srgb, var(--mc-accent) 50%, var(--mc-primary))) !important;
+    border-color: color-mix(in srgb, var(--mc-primary) 70%, #000) !important;
+    color: #fff !important;
+    border-radius: calc(var(--mc-radius) - 5px) !important;
+    font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    filter: brightness(1.08);
+    color: #fff !important;
+}
+
+.btn-default {
+    background: color-mix(in srgb, var(--mc-surface) 80%, transparent) !important;
+    border-color: var(--mc-border) !important;
+    color: var(--mc-text) !important;
+    border-radius: calc(var(--mc-radius) - 5px) !important;
+}
+
+.btn-danger {
+    border-radius: calc(var(--mc-radius) - 5px) !important;
+}
+
+/* Labels and alerts */
+.label-primary {
+    background: color-mix(in srgb, var(--mc-primary) 78%, #000) !important;
+}
+
+.alert-success {
+    background: color-mix(in srgb, #10b981 18%, transparent) !important;
+    border-color: color-mix(in srgb, #10b981 45%, transparent) !important;
+    color: #d1fae5 !important;
+}
+
+.alert-danger {
+    background: color-mix(in srgb, #f43f5e 18%, transparent) !important;
+    border-color: color-mix(in srgb, #f43f5e 45%, transparent) !important;
+    color: #ffe4e6 !important;
+}
+
+code {
+    background: rgba(124, 92, 255, 0.14) !important;
+    color: color-mix(in srgb, var(--mc-accent) 70%, #fff) !important;
+    border-radius: 5px;
+    padding: 1px 5px;
+}
+
+/* Footer */
+.main-footer {
+    border-top: 1px solid var(--mc-border) !important;
+    color: var(--mc-dim) !important;
+    background: transparent !important;
+    font-size: 0.8rem;
+}
+
+.main-footer a {
+    color: color-mix(in srgb, var(--mc-accent) 75%, #fff) !important;
+}
+
+/* Tooltip / modal */
+.modal-content,
+.modal-body,
+.modal-header,
+.modal-footer {
+    background: var(--mc-surface) !important;
+    color: var(--mc-text) !important;
+    border-color: var(--mc-border) !important;
+}
+
+.close {
+    color: var(--mc-text) !important;
+    opacity: 0.7;
+}
+
+/* --------------------------------------------------------------- appearance UI */
+.mc-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.mc-field {
+    margin-bottom: 14px;
+}
+
+.mc-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mc-hint {
+    color: var(--mc-dim);
+    font-size: 0.75rem;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.mc-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.mc-preset {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--mc-border);
+    border-radius: calc(var(--mc-radius) - 2px);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 140ms ease, background-color 140ms ease;
+    font-size: 0.85rem;
+}
+
+.mc-preset:hover {
+    border-color: var(--mc-primary);
+}
+
+.mc-preset input {
+    margin: 0;
+}
+
+.mc-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    flex: 0 0 auto;
+}
+
+.mc-color-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.mc-color {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mc-color input[type='color'] {
+    width: 38px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--mc-border);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mc-color input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    background: color-mix(in srgb, var(--mc-bg) 72%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: 8px !important;
+    color: var(--mc-text) !important;
+    padding: 7px 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+}
+
+.mc-color input[type='text']:focus {
+    outline: none;
+    border-color: var(--mc-primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mc-primary) 30%, transparent);
+}
+
+.mc-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-range input[type='range'] {
+    flex: 1;
+}
+
+.mc-range output {
+    min-width: 42px;
+    text-align: right;
+    color: var(--mc-dim);
+    font-size: 0.8rem;
+}
+
+.mc-upload-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.mc-upload-row input[type='text'] {
+    flex: 1;
+}
+
+.mc-preview {
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    padding: 14px;
+    background:
+        radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--mc-preview-primary, #7c5cff) 34%, transparent), transparent 55%),
+        var(--mc-preview-bg, #07070f);
+    transition: background 200ms ease;
+}
+
+.mc-preview .mc-preview-card {
+    border-radius: var(--mc-preview-radius, 14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--mc-preview-surface, #12121f) 80%, transparent);
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mc-preview .mc-preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 12px #34d399;
+}
+
+.mc-preview .mc-preview-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--mc-preview-primary, #7c5cff), var(--mc-preview-accent, #38e1ff));
+    margin-top: 10px;
+}
+
+.mc-preview small {
+    color: var(--mc-dim);
+}
+
+.mc-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.mc-danger-zone {
+    border: 1px solid color-mix(in srgb, #f43f5e 40%, transparent);
+    border-radius: var(--mc-radius);
+    padding: 14px;
+    background: color-mix(in srgb, #f43f5e 8%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
