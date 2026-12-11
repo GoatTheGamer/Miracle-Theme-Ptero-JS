@@ -530,49 +530,63 @@ a:hover {
 
 /* ------------------------------------------------------------------ mobile */
 @media (max-width: 900px) {
+    /* Sidebar stays vertical; on phones it is a narrow icon rail. */
     .mc-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: 66px minmax(0, 1fr);
     }
 
     .mc-side {
-        position: static;
-        height: auto;
-        border-right: 0;
-        border-bottom: 1px solid var(--mc-border);
-        padding: 14px;
+        padding: 12px 6px 18px;
+        gap: 4px;
+        align-items: center;
+        height: 100vh;
+        overflow-x: hidden;
     }
 
-    .mc-nav {
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
+    .mc-side-brand {
+        padding: 2px 0 12px;
+        border-bottom: 0;
+        margin-bottom: 4px;
+        justify-content: center;
     }
 
-    .mc-nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    .mc-nav a {
-        white-space: nowrap;
-        border-left: 0;
-        border-bottom: 2px solid transparent;
-    }
-
-    .mc-nav a.active {
-        border-left: 0;
-        border-bottom-color: var(--mc-primary);
-        background: color-mix(in srgb, var(--mc-primary) 16%, transparent);
-    }
-
+    .mc-side-brand span,
+    .mc-side-server,
     .mc-nav-label,
     .mc-side-foot {
         display: none;
     }
 
+    .mc-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .mc-nav a {
+        justify-content: center;
+        padding: 11px 0;
+        border-left: 0;
+        border-radius: 11px;
+        font-size: 0;
+        line-height: 0;
+        gap: 0;
+    }
+
+    .mc-nav a svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .mc-nav a.active {
+        border-left: 0;
+        background: color-mix(in srgb, var(--mc-primary) 30%, transparent);
+        box-shadow: inset 2px 0 0 var(--mc-primary);
+    }
+
     .mc-main {
-        padding: 18px 14px 48px;
+        padding: 18px 12px 48px;
     }
 }
 

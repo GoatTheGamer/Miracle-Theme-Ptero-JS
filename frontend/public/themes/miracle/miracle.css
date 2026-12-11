@@ -546,3 +546,307 @@ body[data-mc-effects='0']::before {
         height: 24px;
     }
 }
+
+/* ==========================================================================
+   Server pages — same sidebar shell as the server-side pages (plugins etc.)
+   miracle.js builds .mc-spa-side from the SPA's own tab links, so routes and
+   permissions stay exactly as the bundle renders them.
+   ========================================================================== */
+body.mc-spa-server #app > div:nth-child(2) {
+    display: grid;
+    grid-template-columns: 258px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+        'side top'
+        'side main';
+    align-items: start;
+    min-height: 100vh;
+}
+
+body.mc-spa-server [class*='SubNavigation'] {
+    display: none !important;
+}
+
+body.mc-spa-server #logo {
+    display: none !important;
+}
+
+body.mc-spa-server .mc-plugin-link {
+    display: none !important;
+}
+
+body.mc-spa-server #app > div:nth-child(2) > div[class*='bg-neutral-900'] {
+    grid-area: top;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+body.mc-spa-server [class*='WebsocketHandler'],
+body.mc-spa-server #app > div:nth-child(2) > [class*='Fade__Container'] {
+    grid-area: main;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------- the sidebar */
+.mc-spa-side {
+    grid-area: side;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 18px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: color-mix(in srgb, var(--mc-sidebar) 88%, transparent);
+    border-right: 1px solid var(--mc-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 25;
+}
+
+.mc-spa-side .mc-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 6px 14px;
+    border-bottom: 1px solid var(--mc-border);
+    margin-bottom: 10px;
+    color: var(--mc-text);
+    text-decoration: none;
+}
+
+.mc-spa-side .mc-side-brand img {
+    height: 26px;
+    width: auto;
+}
+
+.mc-spa-side .mc-side-brand span {
+    font-weight: 650;
+    font-size: 0.98rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mc-spa-side .mc-side-server {
+    padding: 10px 10px 12px;
+    border-radius: calc(var(--mc-radius) - 2px);
+    background: color-mix(in srgb, var(--mc-primary) 12%, transparent);
+    border: 1px solid var(--mc-border);
+    margin-bottom: 8px;
+}
+
+.mc-spa-side .mc-side-server strong {
+    display: block;
+    font-size: 0.92rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mc-spa-side .mc-side-server small {
+    color: var(--mc-text-dim);
+    font-size: 0.72rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mc-spa-side .mc-nav-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mc-text-dim) 85%, transparent);
+    padding: 14px 10px 6px;
+}
+
+.mc-spa-side a.mc-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: calc(var(--mc-radius) - 5px);
+    color: var(--mc-text-dim);
+    font-size: 0.86rem;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.mc-spa-side a.mc-nav-item:hover {
+    background: color-mix(in srgb, var(--mc-primary) 14%, transparent);
+    color: #fff;
+}
+
+.mc-spa-side a.mc-nav-item.active {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mc-primary) 30%, transparent), transparent);
+    color: #fff;
+    border-left-color: var(--mc-primary);
+}
+
+.mc-spa-side a.mc-nav-item svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    opacity: 0.9;
+}
+
+.mc-spa-side .mc-side-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.72rem;
+    color: var(--mc-text-dim);
+    border-top: 1px solid var(--mc-border);
+}
+
+/* --------------------------------------------------- stat cards + emojis */
+[data-mc-stat] [class*='style-module_ea5im15k'] {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 13px;
+    display: grid !important;
+    place-items: center;
+    background: linear-gradient(150deg, color-mix(in srgb, var(--mc-primary) 42%, transparent), color-mix(in srgb, var(--mc-accent) 26%, transparent));
+    border: 1px solid color-mix(in srgb, var(--mc-primary) 35%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -14px #000;
+}
+
+[data-mc-stat] [class*='style-module_ea5im15k'] > svg {
+    display: none !important;
+}
+
+[data-mc-stat] [class*='style-module_ea5im15k']::after {
+    content: '';
+    width: 27px;
+    height: 27px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+[data-mc-stat='cpu'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='%23ffd76e'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%232b1a52'/%3E%3Cg stroke='%23ffd76e' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 4v2M16 4v2M20 4v2M12 26v2M16 26v2M20 26v2M4 12h2M4 16h2M4 20h2M26 12h2M26 16h2M26 20h2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-mc-stat='memory'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='14' rx='3' fill='%2376e7b6'/%3E%3Cg fill='%23123c2d'%3E%3Crect x='6' y='12' width='4' height='8' rx='1'/%3E%3Crect x='12' y='12' width='4' height='8' rx='1'/%3E%3Crect x='18' y='12' width='4' height='8' rx='1'/%3E%3Crect x='24' y='12' width='2' height='8' rx='1'/%3E%3C/g%3E%3Cg stroke='%2376e7b6' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 26v-3M13 26v-3M19 26v-3M25 26v-3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-mc-stat='disk'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='24' height='20' rx='5' fill='%2384c6ff'/%3E%3Crect x='8' y='10' width='16' height='7' rx='2' fill='%230e2a4a'/%3E%3Ccircle cx='11' cy='21' r='2' fill='%230e2a4a'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%2357e6a0'/%3E%3C/svg%3E");
+}
+
+[data-mc-stat='ip'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23a99bff'/%3E%3Cg stroke='%231d1440' stroke-width='2' fill='none'%3E%3Cpath d='M4.5 16h23M16 4.5c4 4 4 19 0 23M16 4.5c-4 4-4 19 0 23'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-mc-stat='uptime'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffb37a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23332010'/%3E%3Cg stroke='%23ffd9b8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 11v5l3.5 2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-mc-stat='network'] [class*='style-module_ea5im15k']::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5a11 11 0 0 1 11 11' stroke='%2373f0e0' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M16 11a5 5 0 0 1 5 5' stroke='%2373f0e0' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21' r='3' fill='%2373f0e0'/%3E%3Cg stroke='%2373f0e0' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 16h6M5 21h6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------- mobile
+   The navigation stays a vertical sidebar at every width. On small screens
+   it becomes a narrow icon rail so the content keeps its room. */
+@media (max-width: 900px) {
+    body.mc-spa-server #app > div:nth-child(2) {
+        grid-template-columns: 66px minmax(0, 1fr);
+    }
+
+    .mc-spa-side {
+        padding: 12px 6px 18px;
+        gap: 4px;
+        align-items: center;
+        height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .mc-spa-side .mc-side-brand {
+        padding: 2px 0 12px;
+        border-bottom: 0;
+        margin-bottom: 4px;
+        justify-content: center;
+    }
+
+    .mc-spa-side .mc-side-brand span,
+    .mc-spa-side .mc-side-server,
+    .mc-spa-side .mc-side-foot,
+    .mc-spa-side .mc-nav-label {
+        display: none;
+    }
+
+    .mc-spa-side nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
+
+    .mc-spa-side a.mc-nav-item {
+        justify-content: center;
+        padding: 11px 0;
+        border-left: 0;
+        border-radius: 11px;
+        font-size: 0;
+        line-height: 0;
+        gap: 0;
+    }
+
+    .mc-spa-side a.mc-nav-item svg {
+        width: 19px;
+        height: 19px;
+        opacity: 0.95;
+    }
+
+    .mc-spa-side a.mc-nav-item.active {
+        border-left: 0;
+        background: color-mix(in srgb, var(--mc-primary) 30%, transparent);
+        box-shadow: inset 2px 0 0 var(--mc-primary);
+    }
+}
+
+/* Slim toolbar on server pages: the sidebar carries the brand and routes. */
+body.mc-spa-server #app > div:nth-child(2) > div[class*='bg-neutral-900'] > div:not([class*='Fade']) {
+    max-width: none !important;
+    justify-content: flex-end !important;
+    height: 3.2rem !important;
+    padding: 0 18px 0 0 !important;
+}
+
+body.mc-spa-server #app > div:nth-child(2) > div[class*='bg-neutral-900'] [class*='RightNavigation'] {
+    gap: 6px;
+}
+
+/* Stat blocks: the same dark card language as the server-side pages. */
+body.mc-spa-server [class*='style-module_V4CSEpa4'] {
+    background: color-mix(in srgb, var(--mc-surface) 82%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    padding: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 22px 50px -46px #000;
+}
+
+body.mc-spa-server [class*='style-module_M2eytJMi'] {
+    border-radius: 999px !important;
+    height: 3px !important;
+    margin-bottom: 10px !important;
+    opacity: 0.9;
+}
+
+body.mc-spa-server [class*='style-module_j35sQtg2'] {
+    background: color-mix(in srgb, var(--mc-surface) 82%, transparent) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    padding: 14px !important;
+}
+
+body.mc-spa-server [class*='style-module_j35sQtg2'] p {
+    color: var(--mc-text-dim) !important;
+}
